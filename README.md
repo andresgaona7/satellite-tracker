@@ -7,8 +7,7 @@ turns the satellite's position into the two angles a two-axis antenna mount
 needs: **azimuth** (the compass direction) and **elevation** (the height above
 the horizon).
 
-Project write-up: **[Predicting Where a Satellite Will Be So an Antenna Can Follow It](TODO-WEBSITE-URL/posts/post_07/)**
-<!-- TODO: replace TODO-WEBSITE-URL once the portfolio site is live. -->
+Project write-up: **[Predicting Where a Satellite Will Be So an Antenna Can Follow It](https://andresgaona7.github.io/posts/post_07/)**
 
 ## What the code shows
 
