@@ -70,7 +70,7 @@ The copies here have the headers corrected and the values left unchanged.
 
 ## Run it
 
-Python 3.9 or newer:
+Python 3.10 or newer:
 
 ```sh
 python -m venv .venv && source .venv/bin/activate
