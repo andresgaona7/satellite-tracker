@@ -2,7 +2,8 @@ import math
 import unittest
 from datetime import datetime, timezone
 
-from satellite_tracker import geodesy, sidereal
+from satellite_tracker import geodesy, sidereal, tle
+from satellite_tracker.propagator import PropagationError, validate_tle
 
 
 class SiderealTest(unittest.TestCase):
@@ -57,6 +58,19 @@ class GeodesyTest(unittest.TestCase):
         self.assertEqual(geodesy.wrap_longitude(190), -170)
         self.assertEqual(geodesy.wrap_longitude(-190), 170)
         self.assertEqual(geodesy.wrap_longitude(180), -180)
+
+
+class TleValidationTest(unittest.TestCase):
+    def test_sample_tles_are_valid(self):
+        validate_tle(tle.FORMOSAT5_LINE1, tle.FORMOSAT5_LINE2)
+        validate_tle(tle.ISS_LINE1, tle.ISS_LINE2)
+
+    def test_rejects_bad_lines(self):
+        bad_checksum = tle.FORMOSAT5_LINE1[:-1] + "0"
+        for l1, l2 in (("1 bad", "2 bad"), (bad_checksum, tle.FORMOSAT5_LINE2),
+                       (tle.FORMOSAT5_LINE1, tle.ISS_LINE2)):
+            with self.assertRaises(PropagationError):
+                validate_tle(l1, l2)
 
 
 if __name__ == "__main__":

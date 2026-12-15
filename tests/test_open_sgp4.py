@@ -2,7 +2,7 @@
 
 import os
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from satellite_tracker import tle
 from satellite_tracker.compare import read_csv
@@ -28,8 +28,9 @@ class OpenSgp4Test(unittest.TestCase):
 
     def test_altitude_and_inclination_are_plausible(self):
         lats = []
-        for minute in range(0, 100, 2):
-            obs = self.tracker.observe(datetime(2024, 9, 3, 11, minute // 60, minute % 60, tzinfo=timezone.utc))
+        t0 = datetime(2024, 9, 3, 11, 0, tzinfo=timezone.utc)
+        for minute in range(0, 100, 2):  # one orbit is about 99 minutes
+            obs = self.tracker.observe(t0 + timedelta(minutes=minute))
             self.assertTrue(700 < obs.altitude_km < 760, obs)
             lats.append(obs.latitude_deg)
         # Sun-synchronous orbit at 98.3 deg inclination reaches about 81.7 deg latitude.

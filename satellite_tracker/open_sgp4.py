@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from .geodesy import ecef_to_geodetic, julian_date, teme_to_ecef, wrap_longitude
-from .propagator import PropagationError, SatelliteState
+from .propagator import PropagationError, SatelliteState, validate_tle
 
 try:
     from sgp4.api import SGP4_ERRORS, Satrec
@@ -27,6 +27,7 @@ class OpenSgp4Propagator:
         self.name = ""
 
     def set_tle(self, line1: str, line2: str, name: str = "") -> None:
+        validate_tle(line1, line2)
         try:
             self._sat = Satrec.twoline2rv(line1.strip(), line2.strip())
         except Exception as exc:  # malformed lines raise ValueError and friends
