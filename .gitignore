@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+results.csv
+bin/
+obj/
+.vs/
+*.user
+.DS_Store
+# The SAA library is never committed: download it yourself.
+*.dll
+*.lib
+SGP4_*/

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Optional adapter for the U.S. Space Force SAA SGP4 library (Windows x64 only).
+    The library is not part of this repository. Download it from
+    https://www.astrodynamicstandards.com/ and build with:
+      dotnet build csharp/src/SatelliteTracker.Saa -p:SaaDir=C:\path\to\SGP4\Lib
+    SaaDir must contain AFSPC.AstroStds.Wrappers.dll and the native DLLs.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SatelliteTracker/SatelliteTracker.csproj" />
+    <Reference Include="AFSPC.AstroStds.Wrappers">
+      <HintPath>$(SaaDir)/AFSPC.AstroStds.Wrappers.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install sgp4 numpy pytest
+      - name: Tests
+        run: pytest -v
+      - name: Examples
+        run: |
+          python examples/track.py --steps 3
+          python examples/summarize_logs.py
+
+  csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Tests
+        run: dotnet test csharp/tests/SatelliteTracker.Tests
+      - name: Demo
+        run: dotnet run --project csharp/src/SatelliteTracker.Demo
